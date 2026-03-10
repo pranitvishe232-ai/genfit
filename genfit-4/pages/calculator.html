@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator — GenFit</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">GEN<span>FIT</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="workouts.html">Workouts</a></li>
+      <li><a href="nutrition.html">Nutrition</a></li>
+      <li><a href="calculator.html" class="active">Calculator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="calculator.html" class="nav-cta">Get Started</a>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-tag">// KNOW YOUR NUMBERS</div>
+    <h1 class="page-hero-title">BODY<br><span>ANALYTICS</span></h1>
+    <p class="page-hero-sub">Precise tools to measure your body, calculate your calorie needs, and track your progress.</p>
+  </section>
+
+  <section class="calc-section">
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="showCalc('bmi', this)">BMI Calculator</button>
+      <button class="calc-tab" onclick="showCalc('calories', this)">Calorie Calculator</button>
+      <button class="calc-tab" onclick="showCalc('bodyfat', this)">Body Fat Estimator</button>
+    </div>
+
+    <!-- BMI CALCULATOR -->
+    <div class="calc-panel" id="calc-bmi">
+      <div class="calc-form-wrapper">
+        <div class="calc-form">
+          <h3 class="calc-title">BMI Calculator</h3>
+          <p class="calc-desc">Body Mass Index is a measure of body fat based on height and weight. Calculate yours below.</p>
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <input type="number" id="bmi-height" placeholder="e.g. 175" min="100" max="250" />
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="bmi-weight" placeholder="e.g. 70" min="30" max="300" />
+          </div>
+          <button class="calc-btn" onclick="calculateBMI()">Calculate BMI</button>
+        </div>
+        <div class="calc-result" id="bmi-result" style="display:none;">
+          <div class="result-circle">
+            <span class="result-big" id="bmi-value">--</span>
+            <span class="result-label">BMI</span>
+          </div>
+          <div class="result-category" id="bmi-category">--</div>
+          <div class="result-desc" id="bmi-desc"></div>
+          <div class="bmi-scale">
+            <div class="scale-bar">
+              <div class="scale-indicator" id="scale-indicator"></div>
+            </div>
+            <div class="scale-labels">
+              <span>Underweight<br>&lt;18.5</span>
+              <span>Normal<br>18.5–25</span>
+              <span>Overweight<br>25–30</span>
+              <span>Obese<br>&gt;30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALORIE CALCULATOR -->
+    <div class="calc-panel hidden" id="calc-calories">
+      <div class="calc-form-wrapper">
+        <div class="calc-form">
+          <h3 class="calc-title">Calorie Calculator</h3>
+          <p class="calc-desc">Calculate your daily calorie needs based on your stats and activity level.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="cal-age" placeholder="25" min="15" max="80"/>
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="cal-gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input type="number" id="cal-height" placeholder="175" />
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="cal-weight" placeholder="70" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Activity Level</label>
+            <select id="cal-activity">
+              <option value="1.2">Sedentary (desk job, no exercise)</option>
+              <option value="1.375">Lightly Active (1-3 days/week)</option>
+              <option value="1.55" selected>Moderately Active (3-5 days/week)</option>
+              <option value="1.725">Very Active (6-7 days/week)</option>
+              <option value="1.9">Extremely Active (athlete/physical job)</option>
+            </select>
+          </div>
+          <button class="calc-btn" onclick="calculateCalories()">Calculate Calories</button>
+        </div>
+        <div class="calc-result" id="cal-result" style="display:none;">
+          <div class="result-circle">
+            <span class="result-big" id="tdee-value">--</span>
+            <span class="result-label">kcal/day (TDEE)</span>
+          </div>
+          <div class="calorie-goals">
+            <div class="goal-row"><span class="goal-label">🔥 Fat Loss (Cut)</span><span class="goal-val" id="cut-val">--</span></div>
+            <div class="goal-row"><span class="goal-label">⚖️ Maintain Weight</span><span class="goal-val" id="maint-val">--</span></div>
+            <div class="goal-row"><span class="goal-label">💪 Muscle Gain (Bulk)</span><span class="goal-val" id="bulk-val">--</span></div>
+          </div>
+          <p class="result-note">Based on Mifflin-St Jeor equation</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY FAT ESTIMATOR -->
+    <div class="calc-panel hidden" id="calc-bodyfat">
+      <div class="calc-form-wrapper">
+        <div class="calc-form">
+          <h3 class="calc-title">Body Fat Estimator</h3>
+          <p class="calc-desc">Estimate your body fat percentage using the US Navy method measurements.</p>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="bf-gender" onchange="toggleWaistHip()">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <input type="number" id="bf-height" placeholder="175" />
+          </div>
+          <div class="form-group">
+            <label>Neck circumference (cm)</label>
+            <input type="number" id="bf-neck" placeholder="38" />
+          </div>
+          <div class="form-group">
+            <label>Waist circumference (cm)</label>
+            <input type="number" id="bf-waist" placeholder="80" />
+          </div>
+          <div class="form-group" id="hip-group" style="display:none;">
+            <label>Hip circumference (cm) — Women only</label>
+            <input type="number" id="bf-hip" placeholder="95" />
+          </div>
+          <button class="calc-btn" onclick="calculateBodyFat()">Estimate Body Fat</button>
+        </div>
+        <div class="calc-result" id="bf-result" style="display:none;">
+          <div class="result-circle">
+            <span class="result-big" id="bf-value">--</span>
+            <span class="result-label">% Body Fat</span>
+          </div>
+          <div class="result-category" id="bf-category">--</div>
+          <div class="result-desc" id="bf-desc"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">GEN<span>FIT</span></div>
+        <p>Forge your best self with science-backed fitness and nutrition guidance.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="workouts.html">Workouts</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="#" onclick="showCalc('bmi',null)">BMI Calculator</a></li>
+          <li><a href="#" onclick="showCalc('calories',null)">Calorie Calculator</a></li>
+          <li><a href="#" onclick="showCalc('bodyfat',null)">Body Fat Estimator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 GenFit. All rights reserved.</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/calculator.js"></script>
+</body>
+</html>

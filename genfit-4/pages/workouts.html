@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workouts — GenFit</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">GEN<span>FIT</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="workouts.html" class="active">Workouts</a></li>
+      <li><a href="nutrition.html">Nutrition</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="calculator.html" class="nav-cta">Get Started</a>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-tag">// FORGE YOUR STRENGTH</div>
+    <h1 class="page-hero-title">WORKOUT<br><span>PROGRAMS</span></h1>
+    <p class="page-hero-sub">Choose from 500+ science-backed programs across all fitness goals. Find yours, commit, conquer.</p>
+  </section>
+
+  <!-- FILTER TABS -->
+  <section class="filter-section">
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterWorkouts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterWorkouts('strength', this)">Strength</button>
+      <button class="filter-btn" onclick="filterWorkouts('cardio', this)">Cardio</button>
+      <button class="filter-btn" onclick="filterWorkouts('hiit', this)">HIIT</button>
+      <button class="filter-btn" onclick="filterWorkouts('yoga', this)">Yoga</button>
+      <button class="filter-btn" onclick="filterWorkouts('beginner', this)">Beginner</button>
+    </div>
+  </section>
+
+  <!-- WORKOUT CARDS -->
+  <section class="workouts-section">
+    <div class="workouts-grid" id="workoutsGrid">
+
+      <div class="workout-card" data-category="strength">
+        <div class="wcard-top wcard-blue">
+          <span class="wcard-emoji">🏋️</span>
+          <span class="wcard-tag">STRENGTH</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Powerlifting Fundamentals</h3>
+          <p>Master squat, bench, and deadlift with progressive overload and periodization.</p>
+          <div class="wcard-meta">
+            <span>⏱ 8 Weeks</span>
+            <span>📅 4 Days/Week</span>
+            <span>💪 Intermediate</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Powerlifting Fundamentals', 'Strength', ['Squat 5x5','Bench Press 5x5','Deadlift 3x5','Overhead Press 4x6','Barbell Row 4x6'])">View Program</button>
+        </div>
+      </div>
+
+      <div class="workout-card" data-category="hiit">
+        <div class="wcard-top wcard-red">
+          <span class="wcard-emoji">🔥</span>
+          <span class="wcard-tag">HIIT</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Metabolic Shred</h3>
+          <p>High-intensity intervals designed to torch fat and spike your metabolism all day long.</p>
+          <div class="wcard-meta">
+            <span>⏱ 6 Weeks</span>
+            <span>📅 5 Days/Week</span>
+            <span>💪 Advanced</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Metabolic Shred', 'HIIT', ['Burpee Ladder 4x12','Jump Squats 4x15','Mountain Climbers 4x30s','KB Swings 4x20','Sprint Intervals 8x30s'])">View Program</button>
+        </div>
+      </div>
+
+      <div class="workout-card" data-category="beginner">
+        <div class="wcard-top wcard-green">
+          <span class="wcard-emoji">🌱</span>
+          <span class="wcard-tag">BEGINNER</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Foundation Flow</h3>
+          <p>Start your fitness journey right. Build strength, mobility, and healthy habits from scratch.</p>
+          <div class="wcard-meta">
+            <span>⏱ 4 Weeks</span>
+            <span>📅 3 Days/Week</span>
+            <span>💪 Beginner</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Foundation Flow', 'Beginner', ['Bodyweight Squats 3x12','Push-ups 3x10','Plank Hold 3x30s','Walking Lunges 3x10','Glute Bridges 3x15'])">View Program</button>
+        </div>
+      </div>
+
+      <div class="workout-card" data-category="cardio">
+        <div class="wcard-top wcard-orange">
+          <span class="wcard-emoji">🏃</span>
+          <span class="wcard-tag">CARDIO</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Endurance Runner</h3>
+          <p>From 5K to marathon-ready. Build your aerobic base with structured running intervals.</p>
+          <div class="wcard-meta">
+            <span>⏱ 12 Weeks</span>
+            <span>📅 4 Days/Week</span>
+            <span>💪 All Levels</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Endurance Runner', 'Cardio', ['Easy Run 30min','Tempo Run 20min','Long Run 45-90min','Fartlek Intervals','Active Recovery Walk'])">View Program</button>
+        </div>
+      </div>
+
+      <div class="workout-card" data-category="yoga">
+        <div class="wcard-top wcard-purple">
+          <span class="wcard-emoji">🧘</span>
+          <span class="wcard-tag">YOGA</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Power Yoga Flow</h3>
+          <p>Build strength and flexibility simultaneously. Dynamic yoga sequences for athletes.</p>
+          <div class="wcard-meta">
+            <span>⏱ 6 Weeks</span>
+            <span>📅 5 Days/Week</span>
+            <span>💪 Intermediate</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Power Yoga Flow', 'Yoga', ['Sun Salutation x5','Warrior Series','Crow Pose Work','Hip Opener Flow','Restorative Wind Down'])">View Program</button>
+        </div>
+      </div>
+
+      <div class="workout-card" data-category="strength">
+        <div class="wcard-top wcard-blue">
+          <span class="wcard-emoji">💪</span>
+          <span class="wcard-tag">STRENGTH</span>
+        </div>
+        <div class="wcard-body">
+          <h3>Hypertrophy Program</h3>
+          <p>Maximize muscle growth with volume-focused, scientifically-designed hypertrophy training.</p>
+          <div class="wcard-meta">
+            <span>⏱ 10 Weeks</span>
+            <span>📅 5 Days/Week</span>
+            <span>💪 Intermediate</span>
+          </div>
+          <button class="wcard-btn" onclick="showWorkoutDetail('Hypertrophy Program', 'Strength', ['Chest & Triceps','Back & Biceps','Legs & Core','Shoulders & Arms','Full Body Accessory'])">View Program</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="workoutModal" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">GEN<span>FIT</span></div>
+        <p>Forge your best self with science-backed fitness and nutrition guidance.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="workouts.html">Workouts</a></li>
+          <li><a href="nutrition.html">Nutrition</a></li>
+          <li><a href="calculator.html">Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculator.html">BMI Calculator</a></li>
+          <li><a href="calculator.html">Calorie Counter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 GenFit. All rights reserved.</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/workouts.js"></script>
+</body>
+</html>

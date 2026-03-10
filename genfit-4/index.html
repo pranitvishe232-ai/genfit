@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GenFit — Forge Your Best Self</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">GEN<span>FIT</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="pages/workouts.html">Workouts</a></li>
+      <li><a href="pages/nutrition.html">Nutrition</a></li>
+      <li><a href="pages/calculator.html">Calculator</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+    </ul>
+    <a href="pages/calculator.html" class="nav-cta">Get Started</a>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">STRONG</div>
+    <div class="hero-content">
+      <p class="hero-tag">// YOUR TRANSFORMATION STARTS NOW</p>
+      <h1 class="hero-title">FORGE YOUR<br><span>BEST SELF</span></h1>
+      <p class="hero-sub">Science-backed workouts, precision nutrition, and real community — everything you need to dominate every rep of your journey.</p>
+      <div class="hero-buttons">
+        <a href="pages/workouts.html" class="btn-primary">Explore Workouts</a>
+        <a href="pages/calculator.html" class="btn-secondary">BMI Calculator</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Workouts</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Meal Plans</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Members</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-label">// WHAT WE OFFER</div>
+    <h2 class="section-title">EVERYTHING YOU<br>NEED TO WIN</h2>
+    <div class="features-grid">
+      <div class="feature-card" data-delay="0">
+        <div class="feature-icon">⚡</div>
+        <h3>Smart Workouts</h3>
+        <p>Adaptive training plans designed for every level — beginner to beast mode. Strength, HIIT, yoga, cardio and more.</p>
+        <a href="pages/workouts.html" class="feature-link">Explore →</a>
+      </div>
+      <div class="feature-card" data-delay="1">
+        <div class="feature-icon">🥗</div>
+        <h3>Precision Nutrition</h3>
+        <p>Macro-tracked meal plans, recipes, and dietary guidance tailored to your goals — bulk, cut, or maintain.</p>
+        <a href="pages/nutrition.html" class="feature-link">Explore →</a>
+      </div>
+      <div class="feature-card" data-delay="2">
+        <div class="feature-icon">📊</div>
+        <h3>Body Analytics</h3>
+        <p>BMI, calorie needs, body fat estimator, and more powerful tools to track your progress with precision.</p>
+        <a href="pages/calculator.html" class="feature-link">Explore →</a>
+      </div>
+      <div class="feature-card" data-delay="3">
+        <div class="feature-icon">🔥</div>
+        <h3>AI Fitness Chat</h3>
+        <p>Ask any fitness question and get expert-level answers instantly. Your 24/7 personal coach, always available.</p>
+        <a href="pages/contact.html" class="feature-link">Explore →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKOUT PREVIEW -->
+  <section class="workout-preview">
+    <div class="section-label">// POPULAR PROGRAMS</div>
+    <h2 class="section-title">PICK YOUR<br>PROGRAM</h2>
+    <div class="programs-grid">
+      <div class="program-card program-1">
+        <div class="program-overlay">
+          <span class="program-tag">STRENGTH</span>
+          <h3>Powerlifting 101</h3>
+          <p>8 weeks · 4 days/week</p>
+          <a href="pages/workouts.html" class="btn-ghost">View Program</a>
+        </div>
+      </div>
+      <div class="program-card program-2">
+        <div class="program-overlay">
+          <span class="program-tag">FAT LOSS</span>
+          <h3>Shred Circuit</h3>
+          <p>6 weeks · 5 days/week</p>
+          <a href="pages/workouts.html" class="btn-ghost">View Program</a>
+        </div>
+      </div>
+      <div class="program-card program-3">
+        <div class="program-overlay">
+          <span class="program-tag">BEGINNER</span>
+          <h3>Foundation Flow</h3>
+          <p>4 weeks · 3 days/week</p>
+          <a href="pages/workouts.html" class="btn-ghost">View Program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-label">// REAL RESULTS</div>
+    <h2 class="section-title">MEMBERS<br>WHO WON</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Lost 18 kgs in 4 months using GenFit's shred program. The meal plans were game-changing."</p>
+        <div class="testi-author">— Rahul M., Mumbai</div>
+      </div>
+      <div class="testi-card testi-featured">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The BMI calculator and nutrition tracker helped me understand my body like never before. My PR went up 40 kgs!"</p>
+        <div class="testi-author">— Priya S., Bangalore</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Finally a fitness app that doesn't feel generic. GenFit's workouts are challenging and fun."</p>
+        <div class="testi-author">— Aditya K., Delhi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-bg-text">GENFIT</div>
+    <div class="cta-content">
+      <h2>READY TO<br><span>TRANSFORM?</span></h2>
+      <p>Join 50,000+ members already on their fitness journey.</p>
+      <a href="pages/calculator.html" class="btn-primary btn-large">Start Free Today</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">GEN<span>FIT</span></div>
+        <p>Forge your best self with science-backed fitness and nutrition guidance.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/workouts.html">Workouts</a></li>
+          <li><a href="pages/nutrition.html">Nutrition</a></li>
+          <li><a href="pages/calculator.html">Calculator</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="pages/calculator.html">BMI Calculator</a></li>
+          <li><a href="pages/calculator.html">Calorie Counter</a></li>
+          <li><a href="pages/workouts.html">Workout Plans</a></li>
+          <li><a href="pages/nutrition.html">Meal Plans</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GenFit. All rights reserved. Built for champions.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

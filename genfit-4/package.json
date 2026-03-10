@@ -1,0 +1,12 @@
+{
+  "name": "genfit",
+  "version": "1.0.0",
+  "description": "GenFit - Fitness Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["fitness", "genfit"],
+  "author": "GenFit",
+  "license": "MIT"
+}
